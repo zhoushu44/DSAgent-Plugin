@@ -25,6 +25,11 @@
         "name": "account",
         "description": "账号 shopKey（必填）。该平台多账号且未绑定时需先向用户确认",
         "flag": "--account"
+      },
+      {
+        "name": "engine",
+        "description": "引擎：rpa（默认，16 步点击流）/ http（改包直发，38 秒/单）",
+        "flag": "--engine"
       }
     ]
   },
@@ -36,6 +41,8 @@
   "notes": [
     "全部步骤走基座：pdd-launch / pdd-antiban / pdd-risk / pdd-request",
     "步骤 1→16，含提交前必填校验（step16 内置）",
-    "已实测类目：纸杯(16675) / 女装T恤(8463) / 隔音板(9683) / 门贴(22278)"
+    "已实测类目：纸杯(16675) / 女装T恤(8463) / 隔音板(9683) / 门贴(22278)",
+    "engine=http 走 scripts/publish_http.mjs：类目页只填标题+主图拿 commitId/goodsId，借模板 body 换身份发 action/edit + commit/submit（实测 4/4，38s/单）",
+    "engine=http 的坑见 SKILL.md「HTTP 引擎专属坑」：1000132 短标题加权长度 / 600114 驳回草稿不可复用 / 2000000 图片url不合法"
   ]
 }

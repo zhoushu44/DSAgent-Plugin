@@ -1,0 +1,687 @@
+{
+ "templateId": 53840,
+ "category": {
+  "name": "山水画",
+  "catId": 22236,
+  "cats": [
+   {
+    "cat_id": 22236,
+    "cat_name": "山水画"
+   }
+  ]
+ },
+ "attributes": [
+  {
+   "templatePid": 473647,
+   "label": "品牌",
+   "refPid": 5,
+   "moduleId": 73274,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 4643510,
+     "value": "无品牌/无注册商标"
+    },
+    {
+     "vid": 44023,
+     "value": "IKEA/宜家"
+    },
+    {
+     "vid": 8553,
+     "value": "Zara Home"
+    },
+    {
+     "vid": 8554,
+     "value": "MUJI/无印良品"
+    },
+    {
+     "vid": 8606,
+     "value": "SWAROVSKI/施华洛世奇"
+    },
+    {
+     "vid": 12034,
+     "value": "THEBEAST/野兽派"
+    },
+    {
+     "vid": 134562,
+     "value": "朱炳仁"
+    },
+    {
+     "vid": 14223,
+     "value": "VERSACE/范思哲"
+    },
+    {
+     "vid": 16277,
+     "value": "美克"
+    },
+    {
+     "vid": 17541,
+     "value": "Harbor House"
+    },
+    {
+     "vid": 183,
+     "value": "3M"
+    },
+    {
+     "vid": 201,
+     "value": "BENEUNDER/蕉下"
+    },
+    {
+     "vid": 30657,
+     "value": "Create for Life/奇居良品"
+    },
+    {
+     "vid": 30697,
+     "value": "Miz/米子家居"
+    },
+    {
+     "vid": 303,
+     "value": "网易严选"
+    },
+    {
+     "vid": 327,
+     "value": "SEMIR/森马"
+    },
+    {
+     "vid": 46014,
+     "value": "TAYOHYA/多样屋"
+    },
+    {
+     "vid": 386,
+     "value": "Xiaomi/小米"
+    },
+    {
+     "vid": 394,
+     "value": "Lock&Lock/乐扣乐扣"
+    },
+    {
+     "vid": 85,
+     "value": "CHAHUA/茶花"
+    },
+    {
+     "vid": 6232,
+     "value": "SEIKO/精工"
+    },
+    {
+     "vid": 43,
+     "value": "SUPOR/苏泊尔"
+    },
+    {
+     "vid": 9570,
+     "value": "MINISO/名创优品"
+    },
+    {
+     "vid": 11273,
+     "value": "Zgo/正港"
+    },
+    {
+     "vid": 1461870,
+     "value": "英科美框"
+    },
+    {
+     "vid": 127589,
+     "value": "皓杨"
+    },
+    {
+     "vid": 12553,
+     "value": "COMPAS/康巴丝"
+    },
+    {
+     "vid": 16161,
+     "value": "初晨"
+    },
+    {
+     "vid": 146643,
+     "value": "FANCY FIX/凡菲"
+    },
+    {
+     "vid": 149897,
+     "value": "宽和"
+    },
+    {
+     "vid": 16802,
+     "value": "PALM TREE/棕榈树"
+    },
+    {
+     "vid": 16805,
+     "value": "佳彩天颜"
+    },
+    {
+     "vid": 16854,
+     "value": "Mesu/米素"
+    },
+    {
+     "vid": 16949,
+     "value": "HEENOOR/希诺"
+    },
+    {
+     "vid": 1806382,
+     "value": "艺环宇"
+    },
+    {
+     "vid": 50,
+     "value": "Midea/美的"
+    },
+    {
+     "vid": 165321,
+     "value": "孩子王"
+    },
+    {
+     "vid": 17787,
+     "value": "KODAK/柯达"
+    },
+    {
+     "vid": 168391,
+     "value": "ANLUNOB/英伦欧堡"
+    },
+    {
+     "vid": 190662,
+     "value": "PUPU PULA"
+    },
+    {
+     "vid": 195626,
+     "value": "Jumur/玖岩"
+    },
+    {
+     "vid": 21161,
+     "value": "三年二班"
+    },
+    {
+     "vid": 201501,
+     "value": "BEST WEST"
+    },
+    {
+     "vid": 205863,
+     "value": "心选"
+    },
+    {
+     "vid": 22072,
+     "value": "乐凯"
+    },
+    {
+     "vid": 22708,
+     "value": "全悦"
+    },
+    {
+     "vid": 219388,
+     "value": "海龙红"
+    },
+    {
+     "vid": 230166,
+     "value": "翻旧事"
+    },
+    {
+     "vid": 24130,
+     "value": "赵公子"
+    }
+   ],
+   "optionCount": 49
+  },
+  {
+   "templatePid": 473648,
+   "label": "是否带框",
+   "refPid": 360,
+   "moduleId": 73274,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 87541,
+     "value": "无框"
+    },
+    {
+     "vid": 87542,
+     "value": "有框"
+    },
+    {
+     "vid": 5817643,
+     "value": "平面无框"
+    },
+    {
+     "vid": 5817644,
+     "value": "松木内框"
+    }
+   ],
+   "optionCount": 4
+  },
+  {
+   "templatePid": 473649,
+   "label": "工艺",
+   "refPid": 35,
+   "moduleId": 73274,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 87534,
+     "value": "喷绘"
+    },
+    {
+     "vid": 87537,
+     "value": "手绘"
+    },
+    {
+     "vid": 87539,
+     "value": "印刷"
+    },
+    {
+     "vid": 173398,
+     "value": "珐琅彩"
+    },
+    {
+     "vid": 5463127,
+     "value": "艺术微喷"
+    },
+    {
+     "vid": 5681460,
+     "value": "手工拓印"
+    },
+    {
+     "vid": 5681461,
+     "value": "UV精雕"
+    },
+    {
+     "vid": 5681462,
+     "value": "数字微喷"
+    }
+   ],
+   "optionCount": 8
+  },
+  {
+   "templatePid": 473650,
+   "label": "画芯材质",
+   "refPid": 16,
+   "moduleId": 73274,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 12844,
+     "value": "棉布"
+    },
+    {
+     "vid": 12852,
+     "value": "帆布"
+    },
+    {
+     "vid": 14093,
+     "value": "无纺布"
+    },
+    {
+     "vid": 71955,
+     "value": "密度板/纤维板"
+    },
+    {
+     "vid": 87508,
+     "value": "油画布"
+    },
+    {
+     "vid": 87559,
+     "value": "布纹膜"
+    },
+    {
+     "vid": 87579,
+     "value": "绢布"
+    },
+    {
+     "vid": 87580,
+     "value": "水彩纸"
+    },
+    {
+     "vid": 87581,
+     "value": "宣纸"
+    },
+    {
+     "vid": 87582,
+     "value": "哑光纸"
+    },
+    {
+     "vid": 13651,
+     "value": "竹"
+    },
+    {
+     "vid": 82488,
+     "value": "毛毡"
+    },
+    {
+     "vid": 1091764,
+     "value": "植绒"
+    },
+    {
+     "vid": 960162,
+     "value": "烤瓷水晶"
+    },
+    {
+     "vid": 960164,
+     "value": "水晶膜"
+    },
+    {
+     "vid": 12839,
+     "value": "pvc"
+    },
+    {
+     "vid": 13299,
+     "value": "不锈钢"
+    },
+    {
+     "vid": 885753,
+     "value": "有机玻璃（亚克力）"
+    },
+    {
+     "vid": 2549190,
+     "value": "铝板"
+    },
+    {
+     "vid": 5681464,
+     "value": "环氧陶"
+    },
+    {
+     "vid": 5681465,
+     "value": "pp纸覆亮光膜"
+    },
+    {
+     "vid": 5681466,
+     "value": "天鹅绒布"
+    },
+    {
+     "vid": 5681467,
+     "value": "珠光油画布"
+    },
+    {
+     "vid": 5681468,
+     "value": "宣影布"
+    },
+    {
+     "vid": 5681469,
+     "value": "天然玉石"
+    },
+    {
+     "vid": 5681470,
+     "value": "叶脉"
+    },
+    {
+     "vid": 5681471,
+     "value": "皮纹膜"
+    },
+    {
+     "vid": 5681472,
+     "value": "手工砂岩"
+    },
+    {
+     "vid": 4749866,
+     "value": "铜版纸覆膜"
+    },
+    {
+     "vid": 4749867,
+     "value": "铜版纸不覆膜"
+    },
+    {
+     "vid": 5925191,
+     "value": "金属相纸+钢化亚光"
+    },
+    {
+     "vid": 5925192,
+     "value": "钢化亚光膜"
+    },
+    {
+     "vid": 5925193,
+     "value": "钢化稠纹膜"
+    },
+    {
+     "vid": 5925194,
+     "value": "钢化水晶膜"
+    },
+    {
+     "vid": 5925195,
+     "value": "金属相纸"
+    }
+   ],
+   "optionCount": 35
+  },
+  {
+   "templatePid": 473651,
+   "label": "幅数",
+   "refPid": 357,
+   "moduleId": 73274,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 87526,
+     "value": "单联"
+    },
+    {
+     "vid": 87527,
+     "value": "三联"
+    },
+    {
+     "vid": 87528,
+     "value": "三联以上"
+    },
+    {
+     "vid": 87529,
+     "value": "双联"
+    }
+   ],
+   "optionCount": 4
+  },
+  {
+   "templatePid": 473652,
+   "label": "产地",
+   "refPid": 93,
+   "moduleId": 73274,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 24044,
+     "value": "中国大陆"
+    },
+    {
+     "vid": 24046,
+     "value": "其他海外地区"
+    },
+    {
+     "vid": 24047,
+     "value": "日本"
+    },
+    {
+     "vid": 24048,
+     "value": "欧洲"
+    },
+    {
+     "vid": 24049,
+     "value": "韩国"
+    },
+    {
+     "vid": 32782,
+     "value": "美国"
+    },
+    {
+     "vid": 32783,
+     "value": "港澳台"
+    },
+    {
+     "vid": 32784,
+     "value": "东南亚"
+    }
+   ],
+   "optionCount": 8
+  },
+  {
+   "templatePid": 473654,
+   "label": "适用空间",
+   "refPid": 33,
+   "moduleId": 73274,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 59093,
+     "value": "餐厅"
+    },
+    {
+     "vid": 59096,
+     "value": "过道"
+    },
+    {
+     "vid": 59098,
+     "value": "客厅"
+    },
+    {
+     "vid": 59101,
+     "value": "卧室"
+    },
+    {
+     "vid": 794085,
+     "value": "玄关"
+    },
+    {
+     "vid": 1893854,
+     "value": "民宿"
+    },
+    {
+     "vid": 83779,
+     "value": "酒店"
+    }
+   ],
+   "optionCount": 7
+  },
+  {
+   "templatePid": 510546,
+   "label": "画板材质",
+   "refPid": 16,
+   "moduleId": 73274,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 12854,
+     "value": "塑料"
+    },
+    {
+     "vid": 55373,
+     "value": "金属"
+    },
+    {
+     "vid": 71955,
+     "value": "密度板/纤维板"
+    },
+    {
+     "vid": 82602,
+     "value": "聚苯乙烯（PS）"
+    },
+    {
+     "vid": 885753,
+     "value": "有机玻璃（亚克力）"
+    },
+    {
+     "vid": 960163,
+     "value": "KT板"
+    },
+    {
+     "vid": 71913,
+     "value": "橡胶木"
+    },
+    {
+     "vid": 71914,
+     "value": "橡木"
+    },
+    {
+     "vid": 71915,
+     "value": "松木"
+    },
+    {
+     "vid": 71922,
+     "value": "榉木"
+    },
+    {
+     "vid": 71926,
+     "value": "杨木"
+    },
+    {
+     "vid": 71932,
+     "value": "杉木"
+    },
+    {
+     "vid": 369063,
+     "value": "天然砂岩"
+    },
+    {
+     "vid": 369064,
+     "value": "人造砂岩"
+    },
+    {
+     "vid": 370322,
+     "value": "多层实木板"
+    },
+    {
+     "vid": 1056028,
+     "value": "黑胡桃木"
+    },
+    {
+     "vid": 2549159,
+     "value": "铝塑板"
+    },
+    {
+     "vid": 4375256,
+     "value": "雪弗板"
+    },
+    {
+     "vid": 5622860,
+     "value": "水洗杨木"
+    },
+    {
+     "vid": 5463126,
+     "value": "毛毡板"
+    },
+    {
+     "vid": 5901881,
+     "value": "磁吸板"
+    },
+    {
+     "vid": 5901885,
+     "value": "E0级中纤板"
+    }
+   ],
+   "optionCount": 22
+  }
+ ],
+ "specs": {
+  "isSpec": true,
+  "mode": "none",
+  "maxDims": 0,
+  "customDimsLimit": 4,
+  "singleSpecValueNum": 100,
+  "dimensions": []
+ },
+ "limits": {
+  "maxSku": 900,
+  "chooseAllQualifySpec": false
+ }
+}

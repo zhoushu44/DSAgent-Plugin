@@ -1,0 +1,703 @@
+{
+ "templateId": 51562,
+ "category": {
+  "name": "装饰海报",
+  "catId": 20849,
+  "cats": [
+   {
+    "cat_id": 20849,
+    "cat_name": "装饰海报"
+   }
+  ]
+ },
+ "attributes": [
+  {
+   "templatePid": 443312,
+   "label": "品牌",
+   "refPid": 5,
+   "moduleId": 69532,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 4643510,
+     "value": "无品牌/无注册商标"
+    },
+    {
+     "vid": 44023,
+     "value": "IKEA/宜家"
+    },
+    {
+     "vid": 8553,
+     "value": "Zara Home"
+    },
+    {
+     "vid": 8554,
+     "value": "MUJI/无印良品"
+    },
+    {
+     "vid": 8606,
+     "value": "SWAROVSKI/施华洛世奇"
+    },
+    {
+     "vid": 12034,
+     "value": "THEBEAST/野兽派"
+    },
+    {
+     "vid": 134562,
+     "value": "朱炳仁"
+    },
+    {
+     "vid": 14223,
+     "value": "VERSACE/范思哲"
+    },
+    {
+     "vid": 16277,
+     "value": "美克"
+    },
+    {
+     "vid": 17541,
+     "value": "Harbor House"
+    },
+    {
+     "vid": 183,
+     "value": "3M"
+    },
+    {
+     "vid": 201,
+     "value": "BENEUNDER/蕉下"
+    },
+    {
+     "vid": 30657,
+     "value": "Create for Life/奇居良品"
+    },
+    {
+     "vid": 30697,
+     "value": "Miz/米子家居"
+    },
+    {
+     "vid": 303,
+     "value": "网易严选"
+    },
+    {
+     "vid": 327,
+     "value": "SEMIR/森马"
+    },
+    {
+     "vid": 46014,
+     "value": "TAYOHYA/多样屋"
+    },
+    {
+     "vid": 386,
+     "value": "Xiaomi/小米"
+    },
+    {
+     "vid": 394,
+     "value": "Lock&Lock/乐扣乐扣"
+    },
+    {
+     "vid": 85,
+     "value": "CHAHUA/茶花"
+    },
+    {
+     "vid": 6232,
+     "value": "SEIKO/精工"
+    },
+    {
+     "vid": 43,
+     "value": "SUPOR/苏泊尔"
+    },
+    {
+     "vid": 9570,
+     "value": "MINISO/名创优品"
+    },
+    {
+     "vid": 11273,
+     "value": "Zgo/正港"
+    },
+    {
+     "vid": 1461870,
+     "value": "英科美框"
+    },
+    {
+     "vid": 127589,
+     "value": "皓杨"
+    },
+    {
+     "vid": 12553,
+     "value": "COMPAS/康巴丝"
+    },
+    {
+     "vid": 16161,
+     "value": "初晨"
+    },
+    {
+     "vid": 146643,
+     "value": "FANCY FIX/凡菲"
+    },
+    {
+     "vid": 149897,
+     "value": "宽和"
+    },
+    {
+     "vid": 16802,
+     "value": "PALM TREE/棕榈树"
+    },
+    {
+     "vid": 16805,
+     "value": "佳彩天颜"
+    },
+    {
+     "vid": 16854,
+     "value": "Mesu/米素"
+    },
+    {
+     "vid": 1806382,
+     "value": "艺环宇"
+    },
+    {
+     "vid": 50,
+     "value": "Midea/美的"
+    },
+    {
+     "vid": 165321,
+     "value": "孩子王"
+    },
+    {
+     "vid": 17787,
+     "value": "KODAK/柯达"
+    },
+    {
+     "vid": 168391,
+     "value": "ANLUNOB/英伦欧堡"
+    },
+    {
+     "vid": 190662,
+     "value": "PUPU PULA"
+    },
+    {
+     "vid": 195626,
+     "value": "Jumur/玖岩"
+    },
+    {
+     "vid": 21161,
+     "value": "三年二班"
+    },
+    {
+     "vid": 201501,
+     "value": "BEST WEST"
+    },
+    {
+     "vid": 205863,
+     "value": "心选"
+    },
+    {
+     "vid": 22072,
+     "value": "乐凯"
+    },
+    {
+     "vid": 22708,
+     "value": "全悦"
+    },
+    {
+     "vid": 219388,
+     "value": "海龙红"
+    },
+    {
+     "vid": 230166,
+     "value": "翻旧事"
+    },
+    {
+     "vid": 24130,
+     "value": "赵公子"
+    },
+    {
+     "vid": 1978,
+     "value": "AULDEY/奥迪双钻"
+    }
+   ],
+   "optionCount": 49
+  },
+  {
+   "templatePid": 443313,
+   "label": "材质",
+   "refPid": 16,
+   "moduleId": 69532,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 12839,
+     "value": "pvc"
+    },
+    {
+     "vid": 12859,
+     "value": "木"
+    },
+    {
+     "vid": 14093,
+     "value": "无纺布"
+    },
+    {
+     "vid": 55373,
+     "value": "金属"
+    },
+    {
+     "vid": 59036,
+     "value": "聚丙烯(pp)"
+    },
+    {
+     "vid": 59046,
+     "value": "纸"
+    },
+    {
+     "vid": 87507,
+     "value": "亚麻布"
+    },
+    {
+     "vid": 885753,
+     "value": "有机玻璃（亚克力）"
+    },
+    {
+     "vid": 87495,
+     "value": "卡纸"
+    },
+    {
+     "vid": 87510,
+     "value": "珠光纸"
+    },
+    {
+     "vid": 96276,
+     "value": "牛皮纸"
+    },
+    {
+     "vid": 96279,
+     "value": "瓦楞纸"
+    },
+    {
+     "vid": 952952,
+     "value": "铜版纸"
+    },
+    {
+     "vid": 1129560,
+     "value": "特种纸"
+    },
+    {
+     "vid": 1129561,
+     "value": "特种纸"
+    },
+    {
+     "vid": 1387642,
+     "value": "双胶纸"
+    },
+    {
+     "vid": 1387643,
+     "value": "520喷绘布"
+    },
+    {
+     "vid": 1387644,
+     "value": "550喷绘布"
+    },
+    {
+     "vid": 1423374,
+     "value": "凸版纸"
+    },
+    {
+     "vid": 1423375,
+     "value": "手造纸"
+    }
+   ],
+   "optionCount": 20
+  },
+  {
+   "templatePid": 443314,
+   "label": "图案元素",
+   "refPid": 205,
+   "moduleId": 69532,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 87547,
+     "value": "抽象图案"
+    },
+    {
+     "vid": 87548,
+     "value": "动物图案"
+    },
+    {
+     "vid": 87549,
+     "value": "婚礼节庆"
+    },
+    {
+     "vid": 87550,
+     "value": "几何图案"
+    },
+    {
+     "vid": 87551,
+     "value": "建筑图案"
+    },
+    {
+     "vid": 87552,
+     "value": "卡通动画"
+    },
+    {
+     "vid": 87553,
+     "value": "人物"
+    },
+    {
+     "vid": 87554,
+     "value": "植物花卉"
+    },
+    {
+     "vid": 87555,
+     "value": "自然风光"
+    },
+    {
+     "vid": 113900,
+     "value": "字母数字"
+    },
+    {
+     "vid": 5478070,
+     "value": "电影"
+    },
+    {
+     "vid": 5478071,
+     "value": "广告宣传"
+    },
+    {
+     "vid": 6036121,
+     "value": "地图"
+    }
+   ],
+   "optionCount": 13
+  },
+  {
+   "templatePid": 443315,
+   "label": "风格",
+   "refPid": 12,
+   "moduleId": 69532,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 10506,
+     "value": "民族风"
+    },
+    {
+     "vid": 12901,
+     "value": "波普"
+    },
+    {
+     "vid": 13051,
+     "value": "中式"
+    },
+    {
+     "vid": 13053,
+     "value": "日式"
+    },
+    {
+     "vid": 13054,
+     "value": "美式"
+    },
+    {
+     "vid": 13055,
+     "value": "东南亚"
+    },
+    {
+     "vid": 13056,
+     "value": "北欧风"
+    },
+    {
+     "vid": 13057,
+     "value": "地中海"
+    },
+    {
+     "vid": 59119,
+     "value": "法式田园"
+    },
+    {
+     "vid": 59120,
+     "value": "工业风"
+    },
+    {
+     "vid": 59121,
+     "value": "后现代"
+    },
+    {
+     "vid": 59122,
+     "value": "简约现代"
+    },
+    {
+     "vid": 59125,
+     "value": "美式乡村"
+    },
+    {
+     "vid": 59126,
+     "value": "明清古典"
+    },
+    {
+     "vid": 59128,
+     "value": "英式田园"
+    },
+    {
+     "vid": 59130,
+     "value": "新古典"
+    },
+    {
+     "vid": 65712,
+     "value": "欧式"
+    },
+    {
+     "vid": 65713,
+     "value": "欧式田园"
+    },
+    {
+     "vid": 65714,
+     "value": "韩式田园"
+    },
+    {
+     "vid": 371332,
+     "value": "复古怀旧"
+    },
+    {
+     "vid": 1657757,
+     "value": "意式极简"
+    },
+    {
+     "vid": 1695712,
+     "value": "水墨风"
+    },
+    {
+     "vid": 2154292,
+     "value": "法式复古"
+    },
+    {
+     "vid": 4375375,
+     "value": "包豪斯"
+    },
+    {
+     "vid": 5436459,
+     "value": "宋式美学"
+    },
+    {
+     "vid": 5629252,
+     "value": "莫兰迪"
+    },
+    {
+     "vid": 5629253,
+     "value": "中式禅意"
+    },
+    {
+     "vid": 5629254,
+     "value": "摩登中古"
+    },
+    {
+     "vid": 5629255,
+     "value": "日式原木"
+    },
+    {
+     "vid": 5629256,
+     "value": "地图"
+    },
+    {
+     "vid": 5629257,
+     "value": "有机极简"
+    },
+    {
+     "vid": 5629258,
+     "value": "纪实摄影"
+    },
+    {
+     "vid": 5629259,
+     "value": "极简抽象"
+    }
+   ],
+   "optionCount": 33
+  },
+  {
+   "templatePid": 443316,
+   "label": "适用空间",
+   "refPid": 33,
+   "moduleId": 69532,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 59093,
+     "value": "餐厅"
+    },
+    {
+     "vid": 59096,
+     "value": "过道"
+    },
+    {
+     "vid": 59098,
+     "value": "客厅"
+    },
+    {
+     "vid": 59099,
+     "value": "书房"
+    },
+    {
+     "vid": 59101,
+     "value": "卧室"
+    },
+    {
+     "vid": 767402,
+     "value": "楼梯"
+    },
+    {
+     "vid": 794085,
+     "value": "玄关"
+    },
+    {
+     "vid": 794086,
+     "value": "浴室"
+    },
+    {
+     "vid": 825821,
+     "value": "儿童房"
+    },
+    {
+     "vid": 920819,
+     "value": "电表箱"
+    }
+   ],
+   "optionCount": 10
+  },
+  {
+   "templatePid": 443317,
+   "label": "产地",
+   "refPid": 93,
+   "moduleId": 69532,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 24044,
+     "value": "中国大陆"
+    },
+    {
+     "vid": 24046,
+     "value": "其他海外地区"
+    },
+    {
+     "vid": 24047,
+     "value": "日本"
+    },
+    {
+     "vid": 24048,
+     "value": "欧洲"
+    },
+    {
+     "vid": 24049,
+     "value": "韩国"
+    },
+    {
+     "vid": 32782,
+     "value": "美国"
+    },
+    {
+     "vid": 32783,
+     "value": "港澳台"
+    },
+    {
+     "vid": 32784,
+     "value": "东南亚"
+    }
+   ],
+   "optionCount": 8
+  },
+  {
+   "templatePid": 443318,
+   "label": "幅数",
+   "refPid": 357,
+   "moduleId": 69532,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 87527,
+     "value": "三联"
+    },
+    {
+     "vid": 87528,
+     "value": "三联以上"
+    },
+    {
+     "vid": 87529,
+     "value": "双联"
+    },
+    {
+     "vid": 87526,
+     "value": "单联"
+    }
+   ],
+   "optionCount": 4
+  },
+  {
+   "templatePid": 515944,
+   "label": "印刷工艺",
+   "refPid": 35,
+   "moduleId": 69532,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 87534,
+     "value": "喷绘"
+    },
+    {
+     "vid": 1091757,
+     "value": "丝网印刷"
+    },
+    {
+     "vid": 1951403,
+     "value": "胶印"
+    },
+    {
+     "vid": 5493207,
+     "value": "数码快印"
+    }
+   ],
+   "optionCount": 4
+  }
+ ],
+ "specs": {
+  "isSpec": false,
+  "mode": "none",
+  "maxDims": 0,
+  "customDimsLimit": 0,
+  "singleSpecValueNum": 0,
+  "dimensions": []
+ },
+ "limits": {
+  "maxSku": 900,
+  "chooseAllQualifySpec": false
+ }
+}

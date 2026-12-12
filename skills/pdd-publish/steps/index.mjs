@@ -37,6 +37,31 @@ const argOf = (name, dflt = '') => {
 }
 const hasFlag = (name) => process.argv.includes('--' + name)
 
+// ─── 双引擎分发 ───────────────────────────────────────────────
+//   engine=rpa （默认）→ 本文件，16 步点击流（稳但慢，页面改版会挂）
+//   engine=http          → scripts/publish_http.mjs，改包直发（实测 37~64s/单）
+// 详见 SKILL.md「双引擎」一节。
+const ENGINE = String(argOf('engine') || process.env.PDD_ENGINE || 'rpa').toLowerCase()
+if (ENGINE === 'http') {
+  const { spawnSync } = await import('node:child_process')
+  const target = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'publish_http.mjs')
+  if (!fs.existsSync(target)) {
+    emit({ ok: false, failureKind: 'config_error', text: `http 引擎脚本缺失: ${target}` })
+  }
+  const argv = []
+  const raw = process.argv.slice(2)
+  for (let i = 0; i < raw.length; i++) {
+    if (raw[i] === '--engine' || raw[i] === '--ENGINE') { i++; continue }
+    argv.push(raw[i])
+  }
+  console.log(`[pdd] 引擎=http → ${path.basename(target)}`)
+  const r = spawnSync(process.execPath, [target, ...argv], { stdio: 'inherit', env: process.env })
+  process.exit(r.status == null ? 1 : r.status)
+}
+if (ENGINE !== 'rpa') {
+  emit({ ok: false, failureKind: 'config_error', text: `未知 --engine '${ENGINE}'，可选：rpa / http` })
+}
+
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 // ★ 带时间戳的 log（用来定位每步耗时）
 const __t0 = Date.now()
@@ -223,15 +248,38 @@ try {
   //   直接 goto 就行
   await p.goto('https://mms.pinduoduo.com/goods/goods_list', { waitUntil: 'domcontentloaded' }).catch(() => { })
   await p.waitForSelector('button[data-tracking-viewid="new_product_releasing"]', { timeout: 25000 }).catch(() => { })
-  const tp = browser.waitForTarget(t => /goods\/category/.test(t.url()), { timeout: 25000 }).catch(() => null)
-  await p.evaluate(() => {
-    const b = document.querySelector('button[data-tracking-viewid="new_product_releasing"]')
-    if (b) { b.scrollIntoView({ block: 'center' }); b.click() }
-  })
-  const tg = await tp
-  let pg = tg ? await tg.page().catch(() => null) : null
-  if (pg) { await pg.bringToFront(); p = pg }
-  if (!pg) throw new Error('打不开发布页')
+    // ★ 2026-12-08 修：拼多多现在**可能在同一标签页内**跳到类目选择页（不再新开 target），
+    //   原来只等 waitForTarget 会白等 25s → 报「打不开发布页」。三条路任一命中即可：
+    //   ① 新开 target 命中 /goods/category  ② 本页 URL 变了  ③ 任意页 URL 命中
+    const tp = browser.waitForTarget(t => /goods\/category/.test(t.url()), { timeout: 25000 }).catch(() => null)
+    await p.evaluate(() => {
+      const bt = document.querySelector('button[data-tracking-viewid="new_product_releasing"]')
+      if (bt) { bt.scrollIntoView({ block: 'center' }); bt.click() }
+    })
+    let pg = null
+    const t0 = Date.now()
+    let reclick = 0
+    while (Date.now() - t0 < 26000 && !pg) {
+      const tg = await Promise.race([tp, sleep(400).then(() => null)])
+      if (tg) { pg = await tg.page().catch(() => null); if (pg) break }
+      try {
+        if (/goods\/category|goods_add|goods\/goods_edit/.test(p.url())) { pg = p; break }
+        const hit = (await browser.pages()).find(x => {
+          try { return !x.isClosed() && /goods\/category|goods_add/.test(x.url()) } catch { return false }
+        })
+        if (hit) { pg = hit; break }
+      } catch { }
+      if (reclick < 2 && Date.now() - t0 > 10000 + reclick * 6000) {
+        reclick += 1
+        await p.evaluate(() => {
+          const bt = document.querySelector('button[data-tracking-viewid="new_product_releasing"]')
+          if (bt) bt.click()
+        }).catch(() => { })
+      }
+      await sleep(300)
+    }
+    if (pg) { await pg.bringToFront().catch(() => { }); p = pg }
+    if (!pg) throw new Error('打不开发布页（当前停在 ' + String(p.url()).slice(0, 70) + '）')
   steps.push({ step: 1, ok: true })
   log('1 ✅', p.url().slice(0, 70))
 
@@ -381,7 +429,7 @@ try {
     const m11 = await loadStep('step11.mjs')
     const r11 = await m11.default(p, { specs, catId })
     steps.push({ step: 11, ok: !!r11.ok, rows: r11.actualRows })
-    log('11', r11.ok ? `✅ ${r11.actualRows} 行` : '❌ ' + (r11.error || ''))
+    log('11', r11.ok ? `✅ ${r11.actualRows ?? (product.skus || []).length} 行` : '❌ ' + (r11.error || ''))
     if (!r11.ok) throw new Error('规格失败: ' + (r11.error || ''))
   } else { steps.push({ step: 11, ok: true, skip: true }); log('11 跳过（无规格）') }
 
@@ -426,7 +474,12 @@ try {
   if (!r12.ok) throw new Error('价格库存失败: ' + (r12.errors || []).join(','))
 
   // ── 12b SKU 预览图（与价格分开的一步）──
-  {
+  // ★ 无规格类目（specs 为空，如 装饰画 9829）页面不画「每行预览图」入口，
+  //   硬跑只会拿到「补画后该行仍没有上传入口」。这类目直接跳过。
+  if (!specs.length) {
+    steps.push({ step: '12b', ok: true, skip: true, filled: 0 })
+    log('12b 跳过（无规格类目，页面无每行预览图入口）')
+  } else {
     const r12b = await m12.step12b_fillSkuThumbs(p, { thumbs, log: x => log('  ' + x) })
     const okN = (r12b.thumbs || []).filter(t => t.ok).length
     steps.push({ step: '12b', ok: !!r12b.ok, filled: okN })
@@ -440,7 +493,11 @@ try {
   //     但旧代码只在有 price 时才调 step13 → 自动算永不触发 → 平台拦截。实测修复）
   {
     const m13 = await loadStep('step13.mjs')
-    const r13 = await m13.default(p, product.price ? { value: product.price } : {})
+    // ★ 修：原来把 product.price（单买价）当参考价传进去 → 参考价==单买价
+    //   → 平台报「参考价应大于商品最大单买价」永远过不去。
+    //   只有显式给了 marketPrice/originPrice 才传，否则留给 step13 自动算（最大单买价+1）。
+    const refPrice = product.marketPrice ?? product.originPrice
+    const r13 = await m13.default(p, refPrice ? { value: refPrice } : {})
     steps.push({ step: 13, ok: !!r13.ok, autoCalc: !!r13.autoCalc })
     log('13', r13.ok ? (r13.autoCalc ? `✅ 自动=最大单买价+1=${r13.value}` : '✅ ' + r13.value) : '⚠ ' + (r13.errors || []).join(','))
   }

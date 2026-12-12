@@ -1,6 +1,6 @@
 ---
 name: pdd-publish
-description: "拼多多商品上架（RPA 页面模式，唯一入口 steps/index.mjs）。用真实浏览器操作发布页，1→16 步：选类目 → 传主图/详情图 → 填标题 → 填规格 → 填价格库存（走「Excel 批量编辑规格」）→ SKU 预览图 → 属性 → 发货。支持 1~2 维规格、任意自定义规格名与数量。默认只预览，--confirm true 才提交；--stop-before-submit 填完停在提交前。"
+description: "拼多多商品上架 · 双引擎。engine=rpa（默认）走真实浏览器 16 步点击流；engine=http 走「改包直发」——类目页只填标题+传 1 张主图拿到 commitId/goodsId，再借一份完整 body 换身份发 action/edit + commit/submit，实测 38 秒/单、4/4 成功。默认只预览，--confirm true 才提交。"
 metadata:
   builtin_skill_version: "4.0"
   dsagent:
@@ -8,6 +8,83 @@ metadata:
     emoji: "🚀"
     requires: {}
 ---
+
+## 🚦 两条引擎（2026-12-10 新增 http）
+
+同一个入口 `steps/index.mjs`，`--engine` 选引擎：
+
+```bash
+# 默认：RPA 16 步点击流
+node steps/index.mjs --product-file p.json --account pdd_mms_xxx --confirm true
+
+# HTTP 改包直发
+node steps/index.mjs --engine http --product-file p.json --account pdd_mms_xxx --confirm true
+```
+
+| | **rpa（默认）** | **http（新）** |
+|---|---|---|
+| 原理 | 重演人的操作，16 个 DOM 动作 | 只填标题+传 1 张主图，剩下全用请求 |
+| 耗时 | 一单数分钟（Excel 填价常年退化成逐格填） | **约 45 秒/单**（2026-12-10 实测） |
+| 抗改版 | 差 —— 值框/属性区/Excel 面板一变就卡 | 好 —— 只用 2 个输入框 + 2 个接口 |
+| 依赖 | 页面选择器 + 属性区渲染 | 一份完整 body 模板（内置 `templates/http-template-<catId>.json`） |
+| 适合 | 新类目首跑、需要逐项核对页面 | 同结构类目批量铺货 |
+| 入参 | 必须有 `specs`（规格组合要能对上 skus 行） | 可传 `specs`（按你的规格重建），不传则沿用模板规格 |
+
+**先跑 http；拿不到内置模板或页面结构变了，退回 rpa。**
+
+### HTTP 引擎链路（2026-12-10 实测，账号 空空商行）
+
+1. 本地图片先 HTTP 上传到图片空间（主图 / 详情图 / 各 SKU 图，一次去重传完）
+2. 类目页 `/goods/category` 填标题 + 传主图 → 点「下一步」
+   - 平台没给推荐分类时（页面显示「暂无推荐的分类」），自动点「选择分类」按模板叶子类目名选一项
+   - 跳 `/goods/goods_add/index?...&id=<commitId>&goods_id=<goodsId>`（可能新开标签页，也可能本页跳转）
+   - ★ **服务端在这一步就把两个 ID 都发好了，不需要自己造**
+3. 载一份模板 body（155 字段），换成新商品的身份：`goods_id` / `goods_commit_id` / `goods_name` / `tiny_name` / `goods_desc`
+4. 按你的 `specs` 重建 SKU（价格 / 库存 / 各行 SKU 图），解析真实 `spec_id`，**并同步 `goods_properties` 里的规格清单**
+5. 页面内 fetch → `POST /glide/mms/goodsCommit/action/edit` → `1000000` 暂存
+6. 页面内 fetch → `POST /glide/v2/mms/edit/commit/submit`（6 字段）→ `1000000` 真上架
+
+### 模板里哪些字段会被换掉
+
+模板来自**别的商品**，不能原样沿用。引擎会替换：
+
+| 字段 | 换成什么 |
+|---|---|
+| 标题 / 短标题 / 商品描述 | 本次商品的（描述缺省用标题） |
+| 规格 / SKU | 按 `specs` 重建；不传 specs 则沿用模板规格 |
+| 规格属性清单（`goods_properties` 里带 `parent_spec_id` 的条目） | 按本次 SKU 重建，**必须与 SKU 完全一致** |
+| 主图 / 详情图 | 本次上传到图片空间的图 |
+| 各 SKU 图 | `skus[].image` 指定的那张；没指定则用第一张主图 |
+| 详情装修 | 只留本次详情图，模板的旧文字楼层一律清掉 |
+
+其余字段（运费模板、类目属性等）沿用模板。
+
+### HTTP 引擎专属坑（都是业务校验，不是风控）
+
+| 报错 | 原因 | 解 |
+|---|---|---|
+| `1000132 素材中心短标题长度需介于8~20个字符` | `tiny_name` 按**加权长度**算，中文算 2 | 只能 4~10 个汉字，脚本已自动截 |
+| `600114 商品编辑驳回状态, 不能更新商品` | 被驳回的草稿不能复用 | 换一套标题+主图重开草稿 |
+| `3000000 参数校验失败: goods_commit_id不能为空` | 自己造 commitId | 必须从新建页 URL 取 |
+| `600123 规格信息不合法` | 提交体里**两处规格不一致**：`skus[].spec` 已按你的规格重建，但 `goods_properties` 的规格清单还是模板的旧规格值（实测：SKU 2 行 + 清单 3 行） | 引擎已按本次 SKU 重建清单；仍报错就 `PDD_DUMP_BODY=path` 落盘，核对预览里的 `skuSpecs` 与 `specPropertyItems` 是否逐项相同 |
+| 类目页点「下一步」不跳转 | 平台没给推荐分类（页面显示「暂无推荐的分类」） | 引擎会自动点「选择分类」并选模板的叶子类目；看日志「手动选择类目」一行确认 |
+| `Chrome 未就绪（30000ms）` | 同账号已有 Chrome 在跑，Profile 被占 | `--cdp-port <端口>` 或 `PDD_CDP_PORT` 复用已运行的浏览器 |
+| `2000000 图片url不合法` | 替换 `gallery` 时 URL 形态不符（模板是 `...jpeg.a.jpeg`） | 默认不换图；确需换加 `--swap-gallery` |
+| `600009 商品不存在` | 用 `/vodka/v2/mms/query/sku/info` 查新品查不到 | 验证走编辑页读价格/标题 |
+
+### 参数补充（http 引擎）
+
+| 参数 | 说明 |
+|---|---|
+| `--template-file PATH` | 直接指定模板 body JSON，省掉 25 秒抓取 |
+| `--template-goods ID` | 强制去哪个在售商品抓模板 |
+| `--swap-gallery` | 把主图换成本次上传的图（有 `2000000` 风险） |
+| `--visible` | 显示浏览器窗口 |
+| `--cdp-port PORT` | 复用已在运行的同账号 Chrome（调试端口） |
+| 环境变量 `PDD_DUMP_BODY=PATH` | 把即将提交的 body 落盘，用于核对字段 |
+
+> 改包在内存里完成；预览模式（不带 `--confirm true`）**只上传图片到图片空间，不发 `action/edit` / `commit/submit`**。
+> 但类目页点「下一步」时平台已经创建了草稿（会分配 `goodsId`），预览不是完全零写操作。
 
 ## 🚫 铁律：未经用户明确许可，禁止改动本技能任何文件
 

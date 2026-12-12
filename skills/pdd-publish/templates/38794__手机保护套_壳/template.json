@@ -1,0 +1,829 @@
+{
+ "templateId": 38794,
+ "category": {
+  "name": "手机保护套/壳",
+  "catId": 3045,
+  "cats": [
+   {
+    "cat_id": 3045,
+    "cat_name": "手机保护套/壳"
+   }
+  ]
+ },
+ "attributes": [
+  {
+   "templatePid": 301147,
+   "label": "品牌",
+   "refPid": 5,
+   "moduleId": 50343,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 4643510,
+     "value": "无品牌/无注册商标"
+    },
+    {
+     "vid": 10965,
+     "value": "Sandisk/闪迪"
+    },
+    {
+     "vid": 132,
+     "value": "DJI/大疆"
+    },
+    {
+     "vid": 17067,
+     "value": "Microsoft/微软"
+    },
+    {
+     "vid": 17779,
+     "value": "Nikon/尼康"
+    },
+    {
+     "vid": 17780,
+     "value": "Leica/徕卡"
+    },
+    {
+     "vid": 17788,
+     "value": "PENTAX/宾得"
+    },
+    {
+     "vid": 178,
+     "value": "Logitech/罗技"
+    },
+    {
+     "vid": 20966,
+     "value": "WD/西部数据"
+    },
+    {
+     "vid": 1693,
+     "value": "Schneider/施耐德"
+    },
+    {
+     "vid": 1964,
+     "value": "Kingston/金士顿"
+    },
+    {
+     "vid": 2576,
+     "value": "Apple/苹果"
+    },
+    {
+     "vid": 2687,
+     "value": "Canon/佳能"
+    },
+    {
+     "vid": 408,
+     "value": "vivo"
+    },
+    {
+     "vid": 450,
+     "value": "Lenovo/联想"
+    },
+    {
+     "vid": 6233,
+     "value": "NOKIA/诺基亚"
+    },
+    {
+     "vid": 6971,
+     "value": "HP/惠普"
+    },
+    {
+     "vid": 7303,
+     "value": "Philips/飞利浦"
+    },
+    {
+     "vid": 101,
+     "value": "Panasonic/松下"
+    },
+    {
+     "vid": 8906,
+     "value": "SONY/索尼"
+    },
+    {
+     "vid": 121,
+     "value": "南孚"
+    },
+    {
+     "vid": 10966,
+     "value": "TP-Link/普联技术"
+    },
+    {
+     "vid": 10967,
+     "value": "Seagate/希捷"
+    },
+    {
+     "vid": 10970,
+     "value": "Acer/宏碁"
+    },
+    {
+     "vid": 10971,
+     "value": "Dell/戴尔"
+    },
+    {
+     "vid": 11167,
+     "value": "Marshall/马歇尔"
+    },
+    {
+     "vid": 11646,
+     "value": "GoPro"
+    },
+    {
+     "vid": 11647,
+     "value": "科大讯飞"
+    },
+    {
+     "vid": 11649,
+     "value": "Honeywell/霍尼韦尔"
+    },
+    {
+     "vid": 1020,
+     "value": "LG"
+    },
+    {
+     "vid": 13983,
+     "value": "第一卫"
+    },
+    {
+     "vid": 156,
+     "value": "Romoss/罗马仕"
+    },
+    {
+     "vid": 17104,
+     "value": "Google/谷歌"
+    },
+    {
+     "vid": 50,
+     "value": "Midea/美的"
+    },
+    {
+     "vid": 17718,
+     "value": "GP/超霸"
+    },
+    {
+     "vid": 17777,
+     "value": "Yoobao/羽博"
+    },
+    {
+     "vid": 17781,
+     "value": "Ricoh/理光"
+    },
+    {
+     "vid": 17782,
+     "value": "OLYMPUS/奥林巴斯"
+    },
+    {
+     "vid": 17784,
+     "value": "SIGMA/适马"
+    },
+    {
+     "vid": 163,
+     "value": "BULL/公牛"
+    },
+    {
+     "vid": 17890,
+     "value": "Redmi/红米"
+    },
+    {
+     "vid": 182917,
+     "value": "FEIYUTECH/飞宇"
+    },
+    {
+     "vid": 19824,
+     "value": "Motorola/摩托罗拉"
+    },
+    {
+     "vid": 20375,
+     "value": "Cooler Master/酷冷至尊"
+    },
+    {
+     "vid": 20979,
+     "value": "ADATA/威刚"
+    },
+    {
+     "vid": 183,
+     "value": "3M"
+    },
+    {
+     "vid": 1717,
+     "value": "CHNT/正泰"
+    },
+    {
+     "vid": 21568,
+     "value": "小度"
+    },
+    {
+     "vid": 1965,
+     "value": "HiKVISION/海康威视"
+    }
+   ],
+   "optionCount": 49
+  },
+  {
+   "templatePid": 301148,
+   "label": "适用品牌",
+   "refPid": 5,
+   "moduleId": 50343,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 270,
+     "value": "360"
+    },
+    {
+     "vid": 162609,
+     "value": "8848"
+    },
+    {
+     "vid": 41585,
+     "value": "AGM"
+    },
+    {
+     "vid": 350675,
+     "value": "Amioca/艾美卡"
+    },
+    {
+     "vid": 2576,
+     "value": "Apple/苹果"
+    },
+    {
+     "vid": 39944,
+     "value": "BLACK SHARK/黑鲨"
+    },
+    {
+     "vid": 39665,
+     "value": "BiRD/波导"
+    },
+    {
+     "vid": 39942,
+     "value": "BlackBerry/黑莓"
+    },
+    {
+     "vid": 309127,
+     "value": "COCOBEIR/酷酷贝尔"
+    },
+    {
+     "vid": 8907,
+     "value": "Coolpad/酷派"
+    },
+    {
+     "vid": 5959,
+     "value": "DOOV/朵唯"
+    },
+    {
+     "vid": 100632,
+     "value": "GEMRY/詹姆士"
+    },
+    {
+     "vid": 5958,
+     "value": "GOME/国美"
+    },
+    {
+     "vid": 1962,
+     "value": "Gionee/金立"
+    },
+    {
+     "vid": 5957,
+     "value": "HTC"
+    },
+    {
+     "vid": 443,
+     "value": "Hisense/海信"
+    },
+    {
+     "vid": 5952,
+     "value": "Honor/荣耀"
+    },
+    {
+     "vid": 380,
+     "value": "Huawei/华为"
+    },
+    {
+     "vid": 3908,
+     "value": "K-TOUCH/天语"
+    },
+    {
+     "vid": 9367,
+     "value": "KEJIAN/科健"
+    },
+    {
+     "vid": 77,
+     "value": "KONKA/康佳"
+    },
+    {
+     "vid": 450,
+     "value": "Lenovo/联想"
+    },
+    {
+     "vid": 5960,
+     "value": "Letv/乐视"
+    },
+    {
+     "vid": 5953,
+     "value": "Meitu/美图"
+    },
+    {
+     "vid": 1961,
+     "value": "Meizu/魅族"
+    },
+    {
+     "vid": 19824,
+     "value": "Motorola/摩托罗拉"
+    },
+    {
+     "vid": 6233,
+     "value": "NOKIA/诺基亚"
+    },
+    {
+     "vid": 389029,
+     "value": "Newman/纽曼"
+    },
+    {
+     "vid": 247,
+     "value": "Newmine/纽曼"
+    },
+    {
+     "vid": 4259,
+     "value": "Nubia/努比亚"
+    },
+    {
+     "vid": 407,
+     "value": "OPPO"
+    },
+    {
+     "vid": 10120,
+     "value": "OUJIA/欧加"
+    },
+    {
+     "vid": 5955,
+     "value": "OnePlus/一加"
+    },
+    {
+     "vid": 377561,
+     "value": "RNTONK"
+    },
+    {
+     "vid": 17083,
+     "value": "ROG/玩家国度"
+    },
+    {
+     "vid": 21829,
+     "value": "ROYOLE/柔宇"
+    },
+    {
+     "vid": 3518,
+     "value": "SAMSUNG/三星"
+    },
+    {
+     "vid": 8906,
+     "value": "SONY/索尼"
+    },
+    {
+     "vid": 5956,
+     "value": "Smartisan/锤子"
+    },
+    {
+     "vid": 4325,
+     "value": "VOTO"
+    },
+    {
+     "vid": 775390,
+     "value": "VTUER"
+    },
+    {
+     "vid": 386,
+     "value": "Xiaomi/小米"
+    },
+    {
+     "vid": 5961,
+     "value": "ZTE/中兴"
+    },
+    {
+     "vid": 770578,
+     "value": "iQOO"
+    },
+    {
+     "vid": 345541,
+     "value": "realme/真我"
+    },
+    {
+     "vid": 408,
+     "value": "vivo"
+    },
+    {
+     "vid": 21776,
+     "value": "中国移动"
+    },
+    {
+     "vid": 5617,
+     "value": "创星"
+    },
+    {
+     "vid": 483578,
+     "value": "坚果"
+    },
+    {
+     "vid": 6234,
+     "value": "守护宝"
+    },
+    {
+     "vid": 5962,
+     "value": "小辣椒"
+    },
+    {
+     "vid": 775388,
+     "value": "美聆"
+    },
+    {
+     "vid": 775391,
+     "value": "金酉"
+    },
+    {
+     "vid": 14255,
+     "value": "Koobee/酷比"
+    },
+    {
+     "vid": 1020,
+     "value": "LG"
+    },
+    {
+     "vid": 17104,
+     "value": "Google/谷歌"
+    }
+   ],
+   "optionCount": 56
+  },
+  {
+   "templatePid": 301150,
+   "label": "保护套质地",
+   "refPid": 7,
+   "moduleId": 50343,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 15118,
+     "value": "亚克力"
+    },
+    {
+     "vid": 10352,
+     "value": "牛仔布"
+    },
+    {
+     "vid": 10387,
+     "value": "其它"
+    },
+    {
+     "vid": 15129,
+     "value": "金属"
+    },
+    {
+     "vid": 13240,
+     "value": "毛线"
+    },
+    {
+     "vid": 15126,
+     "value": "仿皮"
+    },
+    {
+     "vid": 15127,
+     "value": "塑料"
+    },
+    {
+     "vid": 15125,
+     "value": "铝合金"
+    },
+    {
+     "vid": 15119,
+     "value": "树脂"
+    },
+    {
+     "vid": 15121,
+     "value": "毛绒"
+    },
+    {
+     "vid": 15128,
+     "value": "木"
+    },
+    {
+     "vid": 15130,
+     "value": "TPU"
+    },
+    {
+     "vid": 15123,
+     "value": "软胶"
+    },
+    {
+     "vid": 15120,
+     "value": "毛毡"
+    },
+    {
+     "vid": 15122,
+     "value": "绒布"
+    },
+    {
+     "vid": 10350,
+     "value": "蚕丝"
+    },
+    {
+     "vid": 15124,
+     "value": "钢化玻璃"
+    },
+    {
+     "vid": 10370,
+     "value": "尼龙"
+    },
+    {
+     "vid": 784943,
+     "value": "真皮"
+    },
+    {
+     "vid": 796648,
+     "value": "液态硅胶"
+    },
+    {
+     "vid": 55564,
+     "value": "碳纤维"
+    },
+    {
+     "vid": 55565,
+     "value": "硅胶"
+    },
+    {
+     "vid": 55582,
+     "value": "PC"
+    }
+   ],
+   "optionCount": 23
+  },
+  {
+   "templatePid": 301151,
+   "label": "款式",
+   "refPid": 9,
+   "moduleId": 50343,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 15135,
+     "value": "钱包式"
+    },
+    {
+     "vid": 15134,
+     "value": "边框式"
+    },
+    {
+     "vid": 15132,
+     "value": "翻盖式"
+    },
+    {
+     "vid": 15133,
+     "value": "臂带式"
+    },
+    {
+     "vid": 15137,
+     "value": "防水袋"
+    },
+    {
+     "vid": 15136,
+     "value": "全包式"
+    }
+   ],
+   "optionCount": 6
+  },
+  {
+   "templatePid": 301152,
+   "label": "流行元素",
+   "refPid": 13,
+   "moduleId": 50343,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 15143,
+     "value": "定制"
+    },
+    {
+     "vid": 15144,
+     "value": "文字"
+    },
+    {
+     "vid": 10518,
+     "value": "镶钻"
+    },
+    {
+     "vid": 15141,
+     "value": "迷宫"
+    },
+    {
+     "vid": 15139,
+     "value": "夜光"
+    },
+    {
+     "vid": 15142,
+     "value": "气囊"
+    },
+    {
+     "vid": 13349,
+     "value": "透明"
+    },
+    {
+     "vid": 15146,
+     "value": "浮雕"
+    },
+    {
+     "vid": 13220,
+     "value": "磨砂"
+    },
+    {
+     "vid": 15140,
+     "value": "流沙"
+    },
+    {
+     "vid": 15145,
+     "value": "超薄"
+    },
+    {
+     "vid": 452979,
+     "value": "磁吸"
+    },
+    {
+     "vid": 452980,
+     "value": "游戏机"
+    },
+    {
+     "vid": 452981,
+     "value": "紫外线变色"
+    },
+    {
+     "vid": 452982,
+     "value": "热感"
+    },
+    {
+     "vid": 13213,
+     "value": "撞色"
+    },
+    {
+     "vid": 13188,
+     "value": "刺绣"
+    },
+    {
+     "vid": 495702,
+     "value": "公仔"
+    },
+    {
+     "vid": 495703,
+     "value": "积木"
+    },
+    {
+     "vid": 495704,
+     "value": "钱包卡包"
+    },
+    {
+     "vid": 495705,
+     "value": "支架"
+    },
+    {
+     "vid": 495706,
+     "value": "腕带"
+    },
+    {
+     "vid": 495707,
+     "value": "钟表"
+    },
+    {
+     "vid": 495708,
+     "value": "化妆镜"
+    },
+    {
+     "vid": 13196,
+     "value": "涂鸦"
+    },
+    {
+     "vid": 16129,
+     "value": "彩绘"
+    }
+   ],
+   "optionCount": 26
+  },
+  {
+   "templatePid": 301153,
+   "label": "风格",
+   "refPid": 12,
+   "moduleId": 50343,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 10495,
+     "value": "简约"
+    },
+    {
+     "vid": 13389,
+     "value": "卡通"
+    },
+    {
+     "vid": 55441,
+     "value": "日韩"
+    },
+    {
+     "vid": 10502,
+     "value": "欧美"
+    },
+    {
+     "vid": 96314,
+     "value": "中国风"
+    },
+    {
+     "vid": 12891,
+     "value": "商务"
+    },
+    {
+     "vid": 55378,
+     "value": "小清新"
+    },
+    {
+     "vid": 10493,
+     "value": "复古"
+    },
+    {
+     "vid": 10506,
+     "value": "民族风"
+    },
+    {
+     "vid": 12892,
+     "value": "运动"
+    },
+    {
+     "vid": 510274,
+     "value": "个性定制/DIY"
+    },
+    {
+     "vid": 411211,
+     "value": "ins风"
+    }
+   ],
+   "optionCount": 12
+  },
+  {
+   "templatePid": 618978,
+   "label": "包装方式",
+   "refPid": 147,
+   "moduleId": 50343,
+   "required": false,
+   "mode": "single",
+   "unit": "",
+   "topTip": "",
+   "bottomTip": "",
+   "options": [
+    {
+     "vid": 55421,
+     "value": "礼盒装"
+    },
+    {
+     "vid": 81282,
+     "value": "简装"
+    },
+    {
+     "vid": 2533056,
+     "value": "礼袋装"
+    },
+    {
+     "vid": 5635859,
+     "value": "无包装"
+    }
+   ],
+   "optionCount": 4
+  }
+ ],
+ "specs": {
+  "isSpec": false,
+  "mode": "none",
+  "maxDims": 0,
+  "customDimsLimit": 0,
+  "singleSpecValueNum": 0,
+  "dimensions": []
+ },
+ "limits": {
+  "maxSku": 900,
+  "chooseAllQualifySpec": false
+ }
+}

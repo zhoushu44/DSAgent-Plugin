@@ -155,7 +155,19 @@ async function fillValuesInBlock(page, dimIdx, values, log) {
       const box = blocks[dimIdx]
       if (!box) return { ok: false, reason: `第 ${dimIdx + 1} 块不存在（共 ${blocks.length}）` }
 
-      const getVals = () => [...box.querySelectorAll('input[placeholder="请输入规格名称"]')]
+      const getVals = () => {
+        const all = [...box.querySelectorAll('input')].filter(e => {
+          const t = (e.type || 'text').toLowerCase()
+          return (t === 'text' || t === '' || t === 'number') && !e.disabled && !e.readOnly
+        })
+        const byPh = all.filter(e => /请输入规格名称/.test(String(e.placeholder || '')))
+        if (byPh.length) return byPh
+        // ★ 2026-12-08：拼多多改版后值框 placeholder 不再是「请输入规格名称」→ 旧选择器拿到 0 个，
+        //   报「第 1 个值框不存在（共 0）」，整条发布卡在规格这一步。
+        //   退一步：块内除「规格类型名」以外的文本输入都当值框；再不济丢掉第 1 个（那是维度名）。
+        const notName = all.filter(e => !/规格类型|规格名/.test(String(e.placeholder || '')))
+        return notName.length ? notName : all.slice(1)
+      }
       let ins = getVals()
 
       if (valIdx >= ins.length) {
