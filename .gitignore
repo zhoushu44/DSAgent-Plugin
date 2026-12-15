@@ -88,3 +88,14 @@ skills/_shared/.test-result.json
 doubao/out/
 doubao/engine/skills
 doubao/imgspace-key.json
+
+# ── 一次性调试产物与编译缓存（2026-12-15 补）──
+.tmp-*
+__pycache__/
+*.pyc
+skills/_shared/.audit-all.json
+skills/_shared/.test-result.json
+skills/**/scripts/_chk_*.mjs
+skills/**/scripts/_probe_*.mjs
+*.bak-*
+*.bak

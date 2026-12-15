@@ -539,14 +539,23 @@ export async function launchNoWindowStealth(shopKey, puppeteer, extra = {}) {
   const profile = opts.userDataDir
   const visible = extra.visible === true
 
-  // 清残留锁
-  for (const n of ["SingletonLock", "SingletonCookie", "SingletonSocket", "DevToolsActivePort"]) {
-    try { fs.rmSync(path.join(profile, n), { force: true, recursive: true }) } catch { }
-  }
-  fs.mkdirSync(profile, { recursive: true })
+  // ★ 2026-12-08 新增：由工场预启浏览器（PDD_CDP_PORT）
+  //   打包后的 DecorFactory.exe 起不了 Chrome（同理淘宝也是靠 .bat 先起浏览器再连），
+  //   所以这里加一条「复用外部已启动的 Chrome」的路：工场用 PDD_CDP_PORT 告诉引擎端口，
+  //   引擎只做「等端口 → connect」，不再自己 spawn。
+  //   此时**不能**清 Singleton* 锁、也不能 kill 浏览器（那是工场的）。
+  const prePort = Number(process.env.PDD_CDP_PORT || extra.cdpPort || 0)
 
-  // 找空闲端口
-  const port = await new Promise((resolve, reject) => {
+  if (!prePort) {
+    // 清残留锁
+    for (const n of ["SingletonLock", "SingletonCookie", "SingletonSocket", "DevToolsActivePort"]) {
+      try { fs.rmSync(path.join(profile, n), { force: true, recursive: true }) } catch { }
+    }
+    fs.mkdirSync(profile, { recursive: true })
+  }
+
+  // 找空闲端口（复用模式下直接用外部端口）
+  const port = prePort || await new Promise((resolve, reject) => {
     const srv = net.createServer()
     srv.on("error", reject)
     srv.listen(0, "127.0.0.1", () => {
@@ -578,10 +587,15 @@ export async function launchNoWindowStealth(shopKey, puppeteer, extra = {}) {
     "about:blank",
   ]
 
-  log("[no-window] spawn chrome 端口=" + port)
-  const proc = spawn(CHROME_PATH, args, { stdio: ["ignore", "pipe", "pipe"] })
+  let proc = null
   let stderrTail = ""
-  proc.stderr.on("data", d => { stderrTail = (stderrTail + String(d)).slice(-1500) })
+  if (prePort) {
+    log("[no-window] 复用外部已启动的 Chrome，端口=" + port + "（PDD_CDP_PORT）")
+  } else {
+    log("[no-window] spawn chrome 端口=" + port)
+    proc = spawn(CHROME_PATH, args, { stdio: ["ignore", "pipe", "pipe"] })
+    proc.stderr.on("data", d => { stderrTail = (stderrTail + String(d)).slice(-1500) })
+  }
 
   // 等 DevTools 端口
   const timeout = extra.timeoutMs || 30000
@@ -596,8 +610,9 @@ export async function launchNoWindowStealth(shopKey, puppeteer, extra = {}) {
     } catch { }
   }
   if (!info) {
-    try { proc.kill() } catch { }
-    throw new Error("Chrome 未就绪（" + timeout + "ms）" + stderrTail.slice(-300))
+    if (proc) { try { proc.kill() } catch { } }
+    throw new Error((prePort ? "外部 Chrome 端口 " + prePort + " 没响应（请用 装饰画工场.bat 启动）" : "Chrome 未就绪（" + timeout + "ms）")
+      + stderrTail.slice(-300))
   }
   log("[no-window] DevTools 就绪 " + info.Browser + " (" + (Date.now() - t0) + "ms)")
 
@@ -629,7 +644,7 @@ export async function launchNoWindowStealth(shopKey, puppeteer, extra = {}) {
     port,
     close: async () => {
       try { await browser.disconnect() } catch { }
-      try { proc.kill() } catch { }
+      if (proc) { try { proc.kill() } catch { } }
     },
   }
 }

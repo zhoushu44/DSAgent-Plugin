@@ -250,7 +250,10 @@ async function getAllDomainCookies(page: any, platform: string): Promise<{ name:
     // ★ 京东（独立登录态）：发品域 wares-jdm.jd.com 与 passport 同属 .jd.com
     jd: ['https://passport.jd.com', 'https://.jd.com', 'https://wares-jdm.jd.com'],
   }
-  const domains = domainMap[credPlatform] || domainMap[platform] || []
+  // ★ 2026-11-25 修复：先按业务平台查。闲鱼的凭证平台是 taobao，但登录票据只写在
+  //   .goofish.com 域 —— 按凭证平台查会只取淘宝域，扫码成功也取不回 unb，
+  //   表现为「Cookie 提取成功但存储失败：无法识别账号 ID（xianyu 需要 unb）」。
+  const domains = domainMap[platform] || domainMap[credPlatform] || []
   if (domains.length > 0) {
     // Puppeteer 支持传入多个 URL 来获取对应域的 Cookie
     // ★ 2026-11-03：返回值带上 domain 字段（Puppeteer 本来就返回），
@@ -650,6 +653,45 @@ function isOffLoginPage(loginUrl: string, currentUrl: string): boolean {
 }
 
 /**
+ * 把 Cookie 列表压成扁平 jar（name → value），**空值不覆盖已有非空值**。
+ *
+ * 同名 Cookie 可能落在多个域 / 路径上，`page.cookies()` 的返回顺序不保证。
+ * goofish 会对未登录访客下发 `unb=""`（空串），后出现的空值若直接覆盖，
+ * 登录态会被冲成空 —— 表现为「登录成功却报无法识别账号 ID」。
+ * 与 refreshXianyuCookies 里的合并规则一致（空值不得覆盖已有非空值）。
+ */
+function jarFromCookies(cookies: { name: string; value: string; domain?: string }[]): Record<string, string> {
+  const jar: Record<string, string> = {}
+  for (const c of cookies) {
+    if (!c.value && jar[c.name]) continue
+    jar[c.name] = c.value ?? ''
+  }
+  return jar
+}
+
+/**
+ * 闲鱼的「已登录」实证（FIX 2026-11-25：扫码成功却报「无法识别账号 ID」）。
+ *
+ * Cookie 和 URL 在闲鱼上都不可靠，有头实测（2026-11-25 接口记录）：
+ *   - 登录页 URL 本身含 goofish.com，且页面加载时会凭浏览器记住的设备凭据**静默自动登录**
+ *     并跳到首页 —— 「跳离登录页」既可能在没扫码时成立，也可能在已登录时迟迟不成立；
+ *   - 登录前后 Cookie 只有 sgcookie / tfstk 轮换，`unb` 不变；而且老账号的 unb 只有 9 位
+ *     （本次实测 456148124），不能按位数判断「像不像真实 ID」。
+ * 唯一可靠的证据是服务器：页面自己会请求用户信息接口，未登录返回
+ * FAIL_SYS_SESSION_EXPIRED，已登录返回 SUCCESS 并带上 userId。
+ * 这里只认页面自身请求的响应，不需要自己签名、不经过 host 网关。
+ */
+const XIANYU_USER_APIS = /mtop\.(?:taobao\.idlemessage\.pc\.loginuser\.get|idle\.web\.user\.page\.nav)\//
+
+/** 从用户信息接口的响应里取「已登录」结论与账号 ID；未登录 / 解析失败返回 null */
+function xianyuServerUser(body: any): { userId?: string } | null {
+  const ret = Array.isArray(body?.ret) ? body.ret[0] : body?.ret
+  if (!String(ret ?? '').startsWith('SUCCESS')) return null
+  const userId = body?.data?.userId
+  return { userId: userId != null && /^\d+$/.test(String(userId)) ? String(userId) : undefined }
+}
+
+/**
  * 抓 PDD 商家后台的店铺名（用于「账号连接」页显示）。
  *
  * 背景：PDD 的店铺名不在任何 Cookie 里，`resolveDisplayNick` 只会退回
@@ -866,6 +908,23 @@ export async function doBrowserLogin(
       freshLogin,
     }
 
+    // 闲鱼：页面自身请求的用户信息接口是否已返回「已登录」（见 xianyuServerUser）。
+    // 监听必须挂在导航之前 —— 页面一加载就会凭记住的设备凭据静默登录并请求该接口。
+    let xianyuServerOk = false
+    let xianyuServerUserId: string | undefined
+    if (platform === 'xianyu') {
+      page.on('response', async (res: { url: () => string; json: () => Promise<any> }) => {
+        try {
+          if (!XIANYU_USER_APIS.test(res.url() || '')) return
+          const hit = xianyuServerUser(await res.json())
+          if (!hit) return
+          xianyuServerOk = true
+          if (hit.userId) xianyuServerUserId = hit.userId
+          console.log(`[dsagent-login] 闲鱼服务器确认已登录（userId 位数 ${hit.userId?.length ?? '?'}）`)
+        } catch { /* 页面导航中响应体取不到，忽略 */ }
+      })
+    }
+
     await page.goto(loginUrl, { waitUntil: 'domcontentloaded', timeout: 30000 })
 
     // 抖音：主页加载后需要点击"登录"按钮弹出登录窗
@@ -945,6 +1004,8 @@ export async function doBrowserLogin(
     // 归因证据：区分「用户压根没登录」/「卡在滑块验证」/「登录了但没权限」
     let sawSlider = false
     let lastUrl = ''
+    // 闲鱼：服务器已确认登录 + goofish 域拿到 unb，连续稳定的轮询数
+    let xianyuStable = 0
 
     // 进入等待用户阶段（上报给 operation，模型据此把控制权交还用户）
     rep('waiting_user', '已打开登录页，等待用户完成扫码 / 滑块验证')
@@ -962,10 +1023,14 @@ export async function doBrowserLogin(
       try {
         // 阿里系 SSO 关键修复：page.cookies() 必须指定域名，否则拿不到跨域 Cookie
         cookies = await getAllDomainCookies(page, platform)
-        const jar: Record<string, string> = {}
-        for (const c of cookies) jar[c.name] = c.value
+        const jar = jarFromCookies(cookies)
 
         lastUrl = page.url() || lastUrl
+        // ★ 闲鱼走服务器实证（见 xianyuServerUser），且要 goofish 域拿到 unb、连续 2 轮稳定。
+        //   必须用业务平台判断：闲鱼的凭证平台是 taobao，credPlatform === 'xianyu' 永远不成立。
+        if (platform === 'xianyu') {
+          xianyuStable = xianyuServerOk && jar['unb'] ? xianyuStable + 1 : 0
+        }
 
         // 有操作就续时：页面内的操作计数器（见 evaluateOnNewDocument）递增即视为用户在操作
         try {
@@ -1032,7 +1097,10 @@ export async function doBrowserLogin(
           const loginPathPlatform = isLoginLikeUrl(loginUrl)
           const anyRotated = kc.some(name => jar[name] && jar[name] !== baselineJar[name])
           const leftLogin = isOffLoginPage(loginUrl, page.url() || '')
-          const success = loginPathPlatform
+          // ★ 闲鱼走服务器实证（见 xianyuServerUser）。
+          const success = platform === 'xianyu'
+            ? xianyuStable >= 2
+            : loginPathPlatform
             ? leftLogin
             : resuming
               ? kc.some(name => jar[name])
@@ -1110,8 +1178,11 @@ export async function doBrowserLogin(
 
         // 额外检测：淘宝/闲鱼登录后会跳转到 my.taobao.com 或 goofish.com
         // 如果页面 URL 已跳转到非 login 页面，再多等 2s 让 Cookie 写完
+        // ★ 闲鱼不走这段（已由服务器实证判定）：下面的条件对 goofish 登录页恒成立
+        //   （URL 含 goofish.com、访客也有 unb），会在用户扫码前就判成功并关窗。
+        // ★ 注意按业务平台判断（闲鱼的 credPlatform 是 taobao）。
         const currentUrl = page.url()
-        if (kc.includes('unb') && !currentUrl.includes('login.taobao.com') && (currentUrl.includes('taobao.com') || currentUrl.includes('goofish.com'))) {
+        if (platform !== 'xianyu' && kc.includes('unb') && !currentUrl.includes('login.taobao.com') && (currentUrl.includes('taobao.com') || currentUrl.includes('goofish.com'))) {
           console.log(`[dsagent-login] URL 已跳转到 ${currentUrl}，等待 Cookie 写入…`)
           await new Promise(r => setTimeout(r, 2000))
           cookies = await getAllDomainCookies(page, platform)
@@ -1177,8 +1248,11 @@ export async function doBrowserLogin(
     // 登录成功：清理未完成会话标记（窗口即将关闭，无需保留续登上下文）
     activeLogin = null
 
-    const jar: Record<string, string> = {}
-    for (const c of cookies) jar[c.name] = c.value
+    const jar = jarFromCookies(cookies)
+    // 闲鱼：Cookie 里的 unb 应与服务器报告的账号一致；不一致只留痕，不阻断（以 Cookie 入库）
+    if (platform === 'xianyu' && xianyuServerUserId && xianyuServerUserId !== (jar['unb'] ?? '').trim()) {
+      console.log(`[dsagent-login] ⚠️ 闲鱼服务器报告的账号与 Cookie 里的 unb 不一致，以 Cookie 为准`)
+    }
     // ★ 2026-11-03：按域留档，供「推广域票据到底进没进库」这类排查使用。
     //   注意 jar 仍是扁平 name→value（credential-store 的入参契约，不能改），
     //   域信息只作为旁证挂在 account_meta 上，不参与请求。
@@ -1289,8 +1363,16 @@ export async function doBrowserLogin(
       }
     } catch (err) {
       console.log(`[dsagent-login] 保存失败: ${err instanceof Error ? err.message : String(err)}`)
-      if (activeBrowser) await closeActiveBrowser()
-      const msg = `Cookie 提取成功但存储失败：${err instanceof Error ? err.message : String(err)}`
+      // ★ 保存失败不关窗（FIX 2026-11-25）：与超时路径同一策略。凭证没能落库时，
+      //   用户已经扫的码只存在于这个窗口里，关掉就得从头再来；留着窗口并登记为
+      //   未完成会话，下次点「登录」走 resuming 分支复用它。
+      activeLogin = { platform, freshLogin, userDataDir }
+      const reason = (err instanceof Error ? err.message : String(err)).replace(/。+$/, '')
+      // 取到了哪些域的票据 —— 「扫码成功却缺 unb」这类问题必须一眼看出是没取对域
+      const domainCount: Record<string, number> = {}
+      for (const c of cookies) domainCount[c.domain || '?'] = (domainCount[c.domain || '?'] || 0) + 1
+      const diag = `（本次取到 ${cookies.length} 个 Cookie：${Object.entries(domainCount).map(([d, n]) => `${d}×${n}`).join('、') || '无'}）`
+      const msg = `登录凭证未能保存：${reason}${diag}。浏览器窗口保持打开，请确认已在窗口内完成扫码，然后再点一次「登录」。`
       rep('failed', msg, { error: msg })
       return { ok: false, error: msg }
     }

@@ -184,6 +184,8 @@ def parse_search_result(raw: dict) -> tuple[list, bool]:
             "user_id": user_id,
             "liked_count": liked_count,
             "type": type_,
+            # 详情接口要带这个令牌，不带会被拒
+            "xsec_token": item.get("xsec_token", ""),
         })
 
     return notes, True
@@ -192,6 +194,25 @@ def parse_search_result(raw: dict) -> tuple[list, bool]:
 def main():
     args = sys.argv[1:]
     keyword = extract_keyword(args)
+
+    # 入口脚本只有这一个：首参为「detail:<笔记ID>:<xsec_token>」时转去取该笔记正文
+    if args and args[0].startswith("detail:"):
+        import note_detail
+        sys.argv = [note_detail.__file__, *args[0].split(":", 2)[1:]]
+        note_detail.main()
+        return
+
+    # 首参为「comments:<笔记ID>:<xsec_token>」时转去取该笔记评论（可带 --pages N）
+    if args and args[0].startswith("comments:"):
+        import note_comments
+        rest = args[0].split(":", 2)[1:]
+        extra = [a for a in args[1:] if a in ("--pages",)]
+        if extra:
+            idx = args[1:].index("--pages")
+            extra.append(args[1:][idx + 1])
+        sys.argv = [note_comments.__file__, *rest, *extra]
+        note_comments.main()
+        return
 
     # 从命令行参数解析页码和限制
     page = 1

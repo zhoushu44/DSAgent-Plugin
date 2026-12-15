@@ -26,11 +26,15 @@ metadata:
 - 登录态有效期较短（约 1-3 天），过期后需重新登录
 - Cookie 中的 `web_session` 是判定登录成功的关键凭证
 
-## 用户主页笔记（只读）
+## 入口命令（必须是正文第一条命令）
 
-按作者 ID 读取公开作品列表，最多翻页 3 次，每页之间至少等待 3 秒：
+运行器把正文里第一条「带技能目录占位符的脚本命令」当作技能入口，
+所以关键词搜索必须写在最前，否则用户主页脚本会被当成入口、把关键词拼进 Referer 而报错。
+本节不要再出现其他脚本命令行：
 
-> `python {this_skill_dir}/scripts/user_profile.py --user-id <作者ID> --xsec-token <分享链接中的token> --pages 3`
+> `python "{this_skill_dir}/scripts/search_notes.py" "{keyword}"`
+
+按作者 ID 读主页作品列表用 `xhs-profile-notes` 技能，不在这里。
 
 ## 使用方法
 
@@ -47,29 +51,25 @@ metadata:
 
 搜索小红书笔记：
 
-> `cd "{this_skill_dir}" && python scripts/search_notes.py "关键词"`
+> `python "{this_skill_dir}/scripts/search_notes.py" "{keyword}"`
 
 - 接口：`https://edith.xiaohongshu.com/api/sns/web/v1/search/notes`
 - 返回：笔记 ID、标题、描述、点赞数、用户信息
 - 支持翻页（page 参数）
 
-### 2. 笔记详情
+### 2. 笔记详情（正文 + 评论数）
 
-获取指定笔记详情：
+先搜索拿到每条笔记的 `xsec_token`，再取正文。令牌必带，不带会被拒：
 
-> `cd "{this_skill_dir}" && python scripts/note_detail.py "笔记ID"`
+> `python "{this_skill_dir}/scripts/search_notes.py" "detail:<笔记ID>:<xsec_token>"`
 
-- 接口：`https://edith.xiaohongshu.com/api/sns/web/v1/feed`
-- 返回：笔记正文、图片列表、标签、互动数据
+- 返回：正文、发布时间、点赞、收藏、评论数
+- 注意：这是经搜索脚本分流的用法，改入口或分流逻辑时两处要一起改
 
 ### 3. 评论采集
 
-采集笔记评论：
-
-> `cd "{this_skill_dir}" && python scripts/note_comments.py "笔记ID"`
-
-- 接口：`https://edith.xiaohongshu.com/api/sns/web/v1/comments`
-- 返回：评论内容、用户、点赞数、二级评论
+- **尚未实现，且旧接口已失效**：`/api/sns/web/v1|v2/comment/page` 实测均返回 HTTP 404
+- 需要评论数据时，先用浏览器抓包找到现行接口，再补 `note_comments.py`
 
 ## 风控注意事项
 
